@@ -271,10 +271,18 @@ h2 { margin: 15px 0 0; font-size: 39px; font-weight: 600; line-height: 1.25; let
 }
 .theme-light h1 span { color: var(--foreground); background: linear-gradient(transparent 62%, var(--primary) 62%, var(--primary) 94%, transparent 94%); }
 .theme-light button:focus-visible, .theme-light a:focus-visible { outline-color: var(--ink-accent); }
-.theme-light .hero-visual::before { content: ""; position: absolute; inset: 62px 0 14px 18px; border-radius: 30px; background: var(--inverse); }
+.theme-light .hero-visual::before { content: ""; position: absolute; inset: 62px 0 14px 18px; border-radius: 30px; background: linear-gradient(150deg, color-mix(in oklab, var(--lime-soft) 30%, white), color-mix(in oklab, var(--lime-soft) 9%, white)); border: 1px solid color-mix(in oklab, var(--lime-soft) 40%, var(--border)); }
+.theme-light .hero-sculpture { mix-blend-mode: multiply; }
 .theme-light .connection-card { box-shadow: 0 15px 45px color-mix(in oklch, var(--inverse) 45%, transparent); }
 .theme-light .benefit, .theme-light .feature { box-shadow: 0 1px 2px color-mix(in oklch, var(--foreground) 5%, transparent); }
 .theme-light .purchase-link:hover { background: color-mix(in oklch, var(--primary) 88%, var(--foreground)); box-shadow: 0 10px 28px color-mix(in oklch, var(--ink-accent) 28%, transparent); }
 .theme-light .purchase-dark:hover { background: var(--inverse); }
 @media(min-width: 761px) { .theme-light .visual-caption { top: calc(100% + 4px); } }
 @media(max-width: 760px) { .theme-light .hero-visual::before { inset: 6px 0 28px 0; border-radius: 24px; } }
+
+/* Small print: heavier weights so it stays readable on both themes. */
+.hero-description, .section-heading > p, .benefit p, .feature p, .steps p, .faq-intro p, .faq-item p, .trial-text p, .subscription-copy p { font-weight: 500; }
+.hero-note, .hero-bottom, .platforms, .small-tag, .step-link, .step-detail, .card-index, .visual-caption, .checkout-note, .footer-top > span, .footer-bottom, .connection-card > div > span, .mobile-purchase-bar > span { font-weight: 600; }
+.text-link { font-weight: 700; }
+.step-number { font-weight: 700; }
+.subscription-copy p, .checkout-note { opacity: .85; }

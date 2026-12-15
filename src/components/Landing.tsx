@@ -1,7 +1,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, Check, Gamepad2, Gauge, Globe2, Laptop, MapPin, Menu, Monitor, MonitorPlay, Plus, ShieldCheck, Smartphone, Sparkles, Timer, Wifi, X, Zap } from "lucide-react";
 import logo from "../assets/happ-logo.asset.json";
-import sculpture from "../assets/happ-sculpture.asset.json";
+import sculptureDark from "../assets/happ-sculpture.asset.json";
+import sculptureLight from "../assets/happ-sculpture-light.asset.json";
 
 // Replace this placeholder URL or set VITE_CHECKOUT_URL when adding the checkout and tracking tags.
 const checkoutUrl = import.meta.env["VITE_CHECKOUT_URL"] || "https://example.com/checkout";
@@ -38,6 +39,8 @@ export function Landing({ theme = "dark" }: { theme?: LandingTheme }) {
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
   const closeMenu = () => setMenuOpen(false);
+  // Each theme gets its own hero object: the dark one is lit for a graphite canvas, the light one for a white one.
+  const sculpture = theme === "light" ? sculptureLight : sculptureDark;
   return <div id="top" className={`landing theme-${theme}`} data-theme={theme}>
     <a href="#main" className="skip-link">К содержимому</a>
     <header className="site-header wrap">
