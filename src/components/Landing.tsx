@@ -31,7 +31,7 @@ const questions = [
 function PurchaseLink({ children = "Купить подписку", className = "", dark = false }: { children?: ReactNode; className?: string; dark?: boolean }) {
   return <a className={`purchase-link ${dark ? "purchase-dark" : ""} ${className}`} href={checkoutUrl} target="_blank" rel="noopener noreferrer">{children}<ArrowUpRight size={19} aria-hidden="true" /></a>;
 }
-function Brand() { return <a className="brand" href="#top" aria-label="Happ — в начало"><img src={logo.url} alt="" width="35" height="35" /><span>happ<span className="brand-period">.</span></span></a>; }
+function Brand() { return <a className="brand" href="#top" aria-label="Happ — в начало"><img src={logo.url} alt="Логотип Happ" width="35" height="35" /><span>happ<span className="brand-period">.</span></span></a>; }
 
 export function Landing({ theme = "dark" }: { theme?: LandingTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -51,13 +51,13 @@ export function Landing({ theme = "dark" }: { theme?: LandingTheme }) {
     </header>
     <main id="main">
       <section className="hero wrap" aria-labelledby="hero-title">
-        <div className="hero-copy"><div className="eyebrow"><span className="status-dot" />ВАШ ИНТЕРНЕТ. ВАШИ ПРАВИЛА.</div>
+        <div className="hero-copy"><div className="eyebrow"><span className="status-dot" />ПОДПИСКА ДЛЯ HAPP. ВАШ ИНТЕРНЕТ.</div>
           <h1 id="hero-title">Подключайтесь<br />к <span>большему.</span></h1>
           <p className="hero-description">Высокая скорость, низкий пинг и выбор локаций.<br className="desktop-break" /> Работает по всей России — в любой сети.</p>
           <div className="hero-buttons"><PurchaseLink /><a className="text-link" href="#advantages">Все преимущества <ArrowRight size={17} /></a></div>
           <div className="hero-note"><Timer size={15} /><span>Пробный доступ на 48 часов. Простое подключение.</span></div>
         </div>
-        <div className="hero-visual"><img className="hero-sculpture" src={sculpture.url} alt="Объёмное кольцо из зелёного стекла" width="1024" height="1024" fetchPriority="high" />
+        <div className="hero-visual"><img className="hero-sculpture" src={sculpture.url} alt="Happ — быстрое подключение на телефоне и компьютере" width="1024" height="1024" fetchPriority="high" />
           <div className="connection-card"><div className="connection-icon"><Check size={21} strokeWidth={2.5} /></div><div><strong>Вы подключены</strong><span>Высокая скорость · низкий пинг</span></div><span className="connection-bars"><i /><i /><i /><i /></span></div>
           <div className="visual-caption"><span className="status-dot" /> МЕНЬШЕ ГРАНИЦ. БОЛЬШЕ ВОЗМОЖНОСТЕЙ.</div>
         </div>

@@ -1,14 +1,6 @@
-User-agent: Googlebot
+User-agent: Yandex
 Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&ysclid&gclid&fbclid&etext&_openstat&from&ref
 
 User-agent: *
 Allow: /
