@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Keep the Happ advertising experience in the single home route; section navigation uses anchors because the requested experience is one page.
+- Keep the whole landing in `src/components/Landing.tsx`; routes only pick its `theme` (`/` dark, `/light` light) so A/B variants never drift apart in copy. Section navigation uses anchors because the experience is one page.
 - Keep all purchase links on one configured external checkout URL (`VITE_CHECKOUT_URL`); the landing never collects payment details.
-- Use the graphite/lime semantic tokens in `src/styles.css` for the landing; asset imports use CDN pointer JSON to keep media out of Git.
+- Use the semantic tokens in `src/styles.css` for the landing; a theme variant only overrides tokens under `:root:has(.theme-<name>)`, and accent-coloured text uses `--ink-accent` because lime is unreadable on light backgrounds; asset imports use CDN pointer JSON to keep media out of Git.
 - Describe the Happ application and its separately purchased subscription accurately; do not imply this landing is the application's official publisher.
