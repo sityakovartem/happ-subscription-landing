@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Keep the Happ advertising experience in the single home route; section navigation uses anchors because the requested experience is one page.
+- Keep all purchase links on one configured external checkout URL (`VITE_CHECKOUT_URL`); the landing never collects payment details.
+- Use the graphite/lime semantic tokens in `src/styles.css` for the landing; asset imports use CDN pointer JSON to keep media out of Git.
+- Describe the Happ application and its separately purchased subscription accurately; do not imply this landing is the application's official publisher.
