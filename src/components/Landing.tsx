@@ -67,7 +67,7 @@ export function Landing({ theme = "dark" }: { theme?: LandingTheme }) {
           <div className="hero-buttons"><PurchaseLink /><a className="ghost-link" {...checkoutLinkProps}>Попробовать 48 часов <ArrowRight size={17} aria-hidden="true" /></a></div>
           <div className="hero-note"><Timer size={15} aria-hidden="true" /><span>iOS, Android, Windows, macOS, Linux и Android TV. Подключение за пару минут.</span></div>
         </div>
-        <div className="hero-art"><img src={scene.url} alt="" width="1600" height="900" fetchPriority="high" /></div></div>
+        <div className="hero-art"><img src={scene.url} alt="Proton на смартфоне на фоне карты мира" width="1600" height="900" fetchPriority="high" /></div></div>
         <div className="wrap"><div className="hero-stats"><div><strong>48 часов</strong><span>Пробный доступ</span></div><div><strong>Вся РФ</strong><span>Все регионы</span></div><div><strong>Любая сеть</strong><span>Операторы и провайдеры</span></div><div><strong>Все платформы</strong><span>Телефон, компьютер, ТВ</span></div></div></div>
       </section>
       <section id="advantages" className="section wrap" aria-labelledby="advantages-title"><div className="section-heading"><div><div className="kicker">Скорость и стабильность</div><h2 id="advantages-title">Интернет, который<br /><span>просто работает.</span></h2></div><p>Скорость, стабильность и доступ там, где это действительно нужно.</p></div>
