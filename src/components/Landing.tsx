@@ -1,11 +1,27 @@
-import { useEffect, useState, type ReactNode } from "react";
-import { ArrowDown, ArrowUpRight, Check, Gamepad2, Gauge, MapPin, Menu, Monitor, MonitorPlay, Plus, ShieldCheck, Smartphone, Timer, Wifi, X } from "lucide-react";
+import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { ArrowUpRight, Check, Gamepad2, Gauge, MapPin, Menu, Monitor, MonitorPlay, Plus, ShieldCheck, Smartphone, Timer, Wifi, X } from "lucide-react";
 import sceneDark from "../assets/proton-scene-dark.asset.json";
 import sceneLight from "../assets/proton-scene-light.asset.json";
 import { ProtonLogo } from "./ProtonLogo";
 
-// Replace this placeholder URL or set VITE_CHECKOUT_URL when adding the checkout and tracking tags.
-const checkoutUrl = import.meta.env["VITE_CHECKOUT_URL"] || "https://example.com/checkout";
+// Every purchase and trial button leads to this one checkout URL; VITE_CHECKOUT_URL overrides it.
+const checkoutUrl = import.meta.env["VITE_CHECKOUT_URL"] || "https://storage.googleapis.com/static-26oyak7c/go?utm_source=adguard&utm_medium=landing&utm_campaign=proton";
+
+// Opens the checkout in a centred pop-up window. When the browser blocks it (or the visitor uses a
+// modifier key), the click falls through to the plain link, which opens the checkout in a new tab.
+function openCheckout(event: MouseEvent<HTMLAnchorElement>) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const width = Math.min(520, window.screen.availWidth);
+  const height = Math.min(760, window.screen.availHeight);
+  const left = Math.round(window.screenX + (window.outerWidth - width) / 2);
+  const top = Math.round(window.screenY + (window.outerHeight - height) / 2);
+  const popup = window.open(checkoutUrl, "checkout", `popup=yes,width=${width},height=${height},left=${left},top=${top},scrollbars=yes,resizable=yes`);
+  if (!popup) return;
+  event.preventDefault();
+  popup.opener = null;
+  popup.focus();
+}
+const checkoutLinkProps = { href: checkoutUrl, target: "_blank", rel: "noopener", onClick: openCheckout };
 
 export type LandingTheme = "dark" | "light";
 
@@ -36,7 +52,7 @@ const questions = [
 
 
 function PurchaseLink({ children = "Купить подписку", className = "" }: { children?: ReactNode; className?: string }) {
-  return <a className={`purchase-link ${className}`} href={checkoutUrl} target="_blank" rel="noopener noreferrer">{children}<ArrowUpRight size={19} aria-hidden="true" /></a>;
+  return <a className={`purchase-link ${className}`} {...checkoutLinkProps}>{children}<ArrowUpRight size={19} aria-hidden="true" /></a>;
 }
 function Brand() { return <a className="brand" href="#top" aria-label="Proton — в начало"><ProtonLogo /></a>; }
 
@@ -61,7 +77,7 @@ export function Landing({ theme = "dark" }: { theme?: LandingTheme }) {
         <div className="hero-grid wrap"><div className="hero-copy"><div className="pill"><span className="status-dot" />Подписка Proton</div>
           <h1 id="hero-title">Proton — быстрый интернет <span>в любой сети</span></h1>
           <p className="hero-description">Высокая скорость, низкий пинг и выбор локаций. Работает по всей России — на любом операторе и домашнем интернете.</p>
-          <div className="hero-buttons"><PurchaseLink /><a className="ghost-link" href="#trial">Попробовать 48 часов <ArrowDown size={17} aria-hidden="true" /></a></div>
+          <div className="hero-buttons"><PurchaseLink /><a className="ghost-link" {...checkoutLinkProps}>Попробовать 48 часов <ArrowUpRight size={17} aria-hidden="true" /></a></div>
           <div className="hero-note"><Timer size={15} aria-hidden="true" /><span>iOS, Android, Windows, macOS, Linux и Android TV. Подключение за пару минут.</span></div>
         </div>
         <div className="hero-art"><img src={scene.url} alt="" width="1600" height="900" fetchPriority="high" /></div></div>
@@ -72,7 +88,7 @@ export function Landing({ theme = "dark" }: { theme?: LandingTheme }) {
         <div id="trial" className="trial-banner"><div className="trial-time" aria-hidden="true"><strong>48</strong><span>часов</span></div><div className="trial-text"><h3>Пробный доступ на 48 часов</h3><p>Проверьте скорость, локации и стабильность на своих устройствах и в своей сети.</p></div><PurchaseLink>Попробовать</PurchaseLink></div>
       </section>
       <section id="start" className="how-section section wrap" aria-labelledby="start-title"><div className="section-heading"><div><div className="kicker">Три простых шага</div><h2 id="start-title">От покупки<br /><span>до подключения.</span></h2></div><p>Ничего сложного: оформление, установка и подключение занимают пару минут.</p></div>
-        <div className="steps"><article><span className="step-number">01</span><h3>Оформите подписку</h3><p>Перейдите на сайт оплаты, выберите удобный срок или начните с пробного доступа на 48 часов.</p><a className="step-link" href={checkoutUrl} target="_blank" rel="noopener noreferrer">Выбрать подписку <ArrowUpRight size={16} aria-hidden="true" /></a></article><article><span className="step-number">02</span><h3>Установите приложение</h3><p>Скачайте приложение Proton для своего устройства по инструкции после покупки.</p><span className="step-detail"><Smartphone size={15} aria-hidden="true" /><Monitor size={15} aria-hidden="true" /> Телефон, компьютер или ТВ</span></article><article><span className="step-number">03</span><h3>Добавьте и подключитесь</h3><p>Добавьте данные подписки в приложение, выберите локацию и включите подключение. Готово!</p><span className="step-detail"><Check size={15} aria-hidden="true" /> Можно пользоваться</span></article></div>
+        <div className="steps"><article><span className="step-number">01</span><h3>Оформите подписку</h3><p>Перейдите на сайт оплаты, выберите удобный срок или начните с пробного доступа на 48 часов.</p><a className="step-link" {...checkoutLinkProps}>Выбрать подписку <ArrowUpRight size={16} aria-hidden="true" /></a></article><article><span className="step-number">02</span><h3>Установите приложение</h3><p>Скачайте приложение Proton для своего устройства по инструкции после покупки.</p><span className="step-detail"><Smartphone size={15} aria-hidden="true" /><Monitor size={15} aria-hidden="true" /> Телефон, компьютер или ТВ</span></article><article><span className="step-number">03</span><h3>Добавьте и подключитесь</h3><p>Добавьте данные подписки в приложение, выберите локацию и включите подключение. Готово!</p><span className="step-detail"><Check size={15} aria-hidden="true" /> Можно пользоваться</span></article></div>
       </section>
       <section id="subscription" className="wrap" aria-labelledby="subscription-title"><div className="subscription-panel"><div className="pill"><span className="status-dot" />Ваш следующий шаг</div><h2 id="subscription-title">Попробуйте Proton<br /><span>уже сегодня.</span></h2><p>Скорость, низкий пинг и доступ по всей России. Оформите подписку Proton — или начните с 48 часов.</p><PurchaseLink /><span className="checkout-note">Сроки и стоимость — на сайте оформления</span></div></section>
       <section id="faq" className="faq-section section wrap" aria-labelledby="faq-title"><div className="faq-intro"><div className="kicker">Вопросы и ответы</div><h2 id="faq-title">Остались<br /><span>вопросы?</span></h2><p>Самое важное — здесь. Остальное — на сайте оформления.</p><PurchaseLink /></div><div className="faq-list">{questions.map((question, index) => <div key={question.title} className={`faq-item ${openQuestion === index ? "is-open" : ""}`}><h3><button aria-expanded={openQuestion === index} aria-controls={`faq-answer-${index}`} onClick={() => setOpenQuestion(openQuestion === index ? null : index)}>{question.title}<Plus size={20} aria-hidden="true" /></button></h3><div id={`faq-answer-${index}`} hidden={openQuestion !== index}><p>{question.text}</p></div></div>)}</div></section>
