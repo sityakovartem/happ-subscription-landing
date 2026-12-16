@@ -1,9 +1,9 @@
 // One source of search/share metadata for both A/B variants, so their snippets never drift apart.
-export const SITE_NAME = "Amnezia";
-export const SEO_TITLE = "Amnezia — купить подписку: быстрый интернет, пробный доступ 48 часов";
+export const SITE_NAME = "AdGuard";
+export const SEO_TITLE = "AdGuard — купить подписку: быстрый интернет, пробный доступ 48 часов";
 export const SEO_DESCRIPTION =
-  "Подписка для Amnezia: высокая скорость, низкий пинг, выбор локаций и YouTube без рекламы. Работает во всех регионах РФ, на любом операторе и домашнем интернете. Пробный доступ на 48 часов.";
-export const SHARE_TITLE = "Amnezia — скорость и связь в любой сети";
+  "Подписка AdGuard: высокая скорость, низкий пинг, выбор локаций и YouTube без рекламы. Работает во всех регионах РФ, на любом операторе и домашнем интернете. Пробный доступ на 48 часов.";
+export const SHARE_TITLE = "AdGuard — быстрый интернет в любой сети";
 export const SHARE_DESCRIPTION =
   "Высокая скорость, низкий пинг и выбор локаций по всей России. Попробуйте 48 часов.";
 
@@ -16,9 +16,9 @@ const structuredData = {
     { "@type": "WebSite", name: SITE_NAME, inLanguage: "ru-RU", url: CANONICAL_PATH },
     {
       "@type": "Service",
-      name: "Подписка для Amnezia",
+      name: "Подписка AdGuard",
       description: SEO_DESCRIPTION,
-      serviceType: "Подписка на сервис интернет-соединения для приложения Amnezia",
+      serviceType: "Подписка на сервис интернет-соединения AdGuard",
       areaServed: { "@type": "Country", name: "Россия" },
       availableChannel: { "@type": "ServiceChannel", availableLanguage: "ru" },
     },

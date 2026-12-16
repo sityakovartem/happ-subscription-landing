@@ -1,8 +1,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowUpRight, Check, Gamepad2, Gauge, MapPin, Menu, Monitor, MonitorPlay, Plus, ShieldCheck, Smartphone, Timer, Wifi, X } from "lucide-react";
-import tileDark from "../assets/amnezia-tile-dark.asset.json";
-import tileLight from "../assets/amnezia-tile-light.asset.json";
-import { AmneziaLogo } from "./AmneziaLogo";
+import sceneDark from "../assets/adguard-scene-dark.asset.json";
+import sceneLight from "../assets/adguard-scene-light.asset.json";
+import { AdGuardLogo } from "./AdGuardLogo";
 
 // Replace this placeholder URL or set VITE_CHECKOUT_URL when adding the checkout and tracking tags.
 const checkoutUrl = import.meta.env["VITE_CHECKOUT_URL"] || "https://example.com/checkout";
@@ -26,11 +26,11 @@ const features = [
 ];
 
 const questions = [
-  { title: "Что я покупаю?", text: "Подписку для Amnezia — быстрое и стабильное соединение для всех ваших задач в интернете. После оплаты вы получите инструкцию и данные для подключения в приложении Amnezia." },
+  { title: "Что я покупаю?", text: "Подписку AdGuard — быстрое и стабильное соединение для всех ваших задач в интернете. После оплаты вы получите инструкцию и данные для подключения в приложении AdGuard." },
   { title: "Можно ли сначала попробовать?", text: "Да, доступен пробный доступ на 48 часов. Как его получить — смотрите на сайте оформления." },
   { title: "Где и в каких сетях это работает?", text: "Во всех регионах РФ, на всех мобильных операторах и у провайдеров домашнего интернета. Доступ сохраняется и во время режимов ЧС." },
-  { title: "Как подключиться после оплаты?", text: "Следуйте инструкции на сайте оформления: установите приложение Amnezia и добавьте в него данные подписки. Затем выберите локацию и включите подключение." },
-  { title: "На каких устройствах работает Amnezia?", text: "Amnezia работает на iPhone, iPad, Android, Windows, macOS, Linux и Android TV. Количество устройств и условия подписки уточняйте на сайте оформления." },
+  { title: "Как подключиться после оплаты?", text: "Следуйте инструкции на сайте оформления: установите приложение AdGuard и добавьте в него данные подписки. Затем выберите локацию и включите подключение." },
+  { title: "На каких устройствах работает AdGuard?", text: "AdGuard работает на iPhone, iPad, Android, Windows, macOS, Linux и Android TV. Количество устройств и условия подписки уточняйте на сайте оформления." },
   { title: "Где выбрать срок и узнать стоимость?", text: "Нажмите «Купить подписку». На отдельном сайте оформления вы сможете посмотреть актуальную стоимость, выбрать период и ознакомиться с условиями оплаты и продления." },
 ];
 
@@ -38,7 +38,7 @@ const questions = [
 function PurchaseLink({ children = "Купить подписку", className = "" }: { children?: ReactNode; className?: string }) {
   return <a className={`purchase-link ${className}`} href={checkoutUrl} target="_blank" rel="noopener noreferrer">{children}<ArrowUpRight size={19} aria-hidden="true" /></a>;
 }
-function Brand() { return <a className="brand" href="#top" aria-label="Amnezia — в начало"><AmneziaLogo /></a>; }
+function Brand() { return <a className="brand" href="#top" aria-label="AdGuard — в начало"><AdGuardLogo /></a>; }
 
 export function Landing({ theme = "dark" }: { theme?: LandingTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -46,8 +46,8 @@ export function Landing({ theme = "dark" }: { theme?: LandingTheme }) {
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
   const closeMenu = () => setMenuOpen(false);
-  // Each theme gets its own hero art: the tile is rendered on black for the dark canvas and on white for the light one.
-  const tile = theme === "light" ? tileLight : tileDark;
+  // Each theme gets its own hero art: a night scene for the dark variant and a day scene for the light one.
+  const scene = theme === "light" ? sceneLight : sceneDark;
   return <div id="top" className={`landing theme-${theme}`} data-theme={theme}>
     <a href="#main" className="skip-link">К содержимому</a>
     <div className="site-header-bar"><header className="site-header wrap">
@@ -58,13 +58,13 @@ export function Landing({ theme = "dark" }: { theme?: LandingTheme }) {
     </header></div>
     <main id="main">
       <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-grid wrap"><div className="hero-copy"><div className="pill"><span className="status-dot" />Подписка для Amnezia</div>
-          <h1 id="hero-title">Скорость и связь<br />в любой сети<i>.</i></h1>
+        <div className="hero-grid wrap"><div className="hero-copy"><div className="pill"><span className="status-dot" />Подписка AdGuard</div>
+          <h1 id="hero-title">AdGuard — быстрый интернет <span>в любой сети</span></h1>
           <p className="hero-description">Высокая скорость, низкий пинг и выбор локаций. Работает по всей России — на любом операторе и домашнем интернете.</p>
           <div className="hero-buttons"><PurchaseLink /><a className="ghost-link" href="#trial">Попробовать 48 часов <ArrowDown size={17} aria-hidden="true" /></a></div>
           <div className="hero-note"><Timer size={15} aria-hidden="true" /><span>iOS, Android, Windows, macOS, Linux и Android TV. Подключение за пару минут.</span></div>
         </div>
-        <div className="hero-art"><img src={tile.url} alt="" width="1024" height="1024" fetchPriority="high" /></div></div>
+        <div className="hero-art"><img src={scene.url} alt="" width="1280" height="960" fetchPriority="high" /></div></div>
         <div className="wrap"><div className="hero-stats"><div><strong>48 часов</strong><span>Пробный доступ</span></div><div><strong>Вся РФ</strong><span>Все регионы</span></div><div><strong>Любая сеть</strong><span>Операторы и провайдеры</span></div><div><strong>Все платформы</strong><span>Телефон, компьютер, ТВ</span></div></div></div>
       </section>
       <section id="advantages" className="section wrap" aria-labelledby="advantages-title"><div className="section-heading"><div><div className="kicker">Скорость и стабильность</div><h2 id="advantages-title">Интернет, который<br /><span>просто работает.</span></h2></div><p>Скорость, стабильность и доступ там, где это действительно нужно.</p></div>
@@ -72,12 +72,12 @@ export function Landing({ theme = "dark" }: { theme?: LandingTheme }) {
         <div id="trial" className="trial-banner"><div className="trial-time" aria-hidden="true"><strong>48</strong><span>часов</span></div><div className="trial-text"><h3>Пробный доступ на 48 часов</h3><p>Проверьте скорость, локации и стабильность на своих устройствах и в своей сети.</p></div><PurchaseLink>Попробовать</PurchaseLink></div>
       </section>
       <section id="start" className="how-section section wrap" aria-labelledby="start-title"><div className="section-heading"><div><div className="kicker">Три простых шага</div><h2 id="start-title">От покупки<br /><span>до подключения.</span></h2></div><p>Ничего сложного: оформление, установка и подключение занимают пару минут.</p></div>
-        <div className="steps"><article><span className="step-number">01</span><h3>Оформите подписку</h3><p>Перейдите на сайт оплаты, выберите удобный срок или начните с пробного доступа на 48 часов.</p><a className="step-link" href={checkoutUrl} target="_blank" rel="noopener noreferrer">Выбрать подписку <ArrowUpRight size={16} aria-hidden="true" /></a></article><article><span className="step-number">02</span><h3>Установите Amnezia</h3><p>Скачайте приложение Amnezia для своего устройства по инструкции после покупки.</p><span className="step-detail"><Smartphone size={15} aria-hidden="true" /><Monitor size={15} aria-hidden="true" /> Телефон, компьютер или ТВ</span></article><article><span className="step-number">03</span><h3>Добавьте и подключитесь</h3><p>Добавьте данные подписки в приложение, выберите локацию и включите подключение. Готово!</p><span className="step-detail"><Check size={15} aria-hidden="true" /> Можно пользоваться</span></article></div>
+        <div className="steps"><article><span className="step-number">01</span><h3>Оформите подписку</h3><p>Перейдите на сайт оплаты, выберите удобный срок или начните с пробного доступа на 48 часов.</p><a className="step-link" href={checkoutUrl} target="_blank" rel="noopener noreferrer">Выбрать подписку <ArrowUpRight size={16} aria-hidden="true" /></a></article><article><span className="step-number">02</span><h3>Установите приложение</h3><p>Скачайте приложение AdGuard для своего устройства по инструкции после покупки.</p><span className="step-detail"><Smartphone size={15} aria-hidden="true" /><Monitor size={15} aria-hidden="true" /> Телефон, компьютер или ТВ</span></article><article><span className="step-number">03</span><h3>Добавьте и подключитесь</h3><p>Добавьте данные подписки в приложение, выберите локацию и включите подключение. Готово!</p><span className="step-detail"><Check size={15} aria-hidden="true" /> Можно пользоваться</span></article></div>
       </section>
-      <section id="subscription" className="wrap" aria-labelledby="subscription-title"><div className="subscription-panel"><div className="pill"><span className="status-dot" />Ваш следующий шаг</div><h2 id="subscription-title">Попробуйте Amnezia<br /><span>уже сегодня.</span></h2><p>Скорость, низкий пинг и доступ по всей России. Оформите подписку для Amnezia — или начните с 48 часов.</p><PurchaseLink /><span className="checkout-note">Сроки и стоимость — на сайте оформления</span></div></section>
+      <section id="subscription" className="wrap" aria-labelledby="subscription-title"><div className="subscription-panel"><div className="pill"><span className="status-dot" />Ваш следующий шаг</div><h2 id="subscription-title">Попробуйте AdGuard<br /><span>уже сегодня.</span></h2><p>Скорость, низкий пинг и доступ по всей России. Оформите подписку AdGuard — или начните с 48 часов.</p><PurchaseLink /><span className="checkout-note">Сроки и стоимость — на сайте оформления</span></div></section>
       <section id="faq" className="faq-section section wrap" aria-labelledby="faq-title"><div className="faq-intro"><div className="kicker">Вопросы и ответы</div><h2 id="faq-title">Остались<br /><span>вопросы?</span></h2><p>Самое важное — здесь. Остальное — на сайте оформления.</p><PurchaseLink /></div><div className="faq-list">{questions.map((question, index) => <div key={question.title} className={`faq-item ${openQuestion === index ? "is-open" : ""}`}><h3><button aria-expanded={openQuestion === index} aria-controls={`faq-answer-${index}`} onClick={() => setOpenQuestion(openQuestion === index ? null : index)}>{question.title}<Plus size={20} aria-hidden="true" /></button></h3><div id={`faq-answer-${index}`} hidden={openQuestion !== index}><p>{question.text}</p></div></div>)}</div></section>
     </main>
-    <footer className="site-footer wrap"><div className="footer-top"><Brand /><span>Скорость и связь в любой сети.</span><a href="#top">Наверх <ArrowUpRight size={15} aria-hidden="true" /></a></div><div className="footer-bottom"><p>Подписка для приложения Amnezia — быстрый и стабильный интернет. Оформляется на отдельном сайте.<br />Условия, стоимость и способы оплаты указаны на сайте оформления.</p><span>© {new Date().getFullYear()} Подписка для Amnezia</span></div></footer>
+    <footer className="site-footer wrap"><div className="footer-top"><Brand /><span>Быстрый интернет в любой сети.</span><a href="#top">Наверх <ArrowUpRight size={15} aria-hidden="true" /></a></div><div className="footer-bottom"><p>Подписка AdGuard — быстрый и стабильный интернет. Оформляется на отдельном сайте.<br />Условия, стоимость и способы оплаты указаны на сайте оформления.</p><span>© {new Date().getFullYear()} Подписка AdGuard</span></div></footer>
     {hydrated && <div className="mobile-purchase-bar" data-testid="mobile-purchase-bar"><span>Пробный доступ<br /><strong>48 часов</strong></span><PurchaseLink /></div>}
   </div>;
 }
