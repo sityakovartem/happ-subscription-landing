@@ -1,4 +1,4 @@
-import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ArrowUpRight, Check, Gamepad2, Gauge, MapPin, Menu, Monitor, MonitorPlay, Plus, ShieldCheck, Smartphone, Timer, Wifi, X } from "lucide-react";
 import sceneDark from "../assets/proton-scene-dark.asset.json";
 import sceneLight from "../assets/proton-scene-light.asset.json";
@@ -7,21 +7,8 @@ import { ProtonLogo } from "./ProtonLogo";
 // Every purchase and trial button leads to this one checkout URL; VITE_CHECKOUT_URL overrides it.
 const checkoutUrl = import.meta.env["VITE_CHECKOUT_URL"] || "https://storage.googleapis.com/static-26oyak7c/go?utm_source=adguard&utm_medium=landing&utm_campaign=proton";
 
-// Opens the checkout in a centred pop-up window. When the browser blocks it (or the visitor uses a
-// modifier key), the click falls through to the plain link, which opens the checkout in a new tab.
-function openCheckout(event: MouseEvent<HTMLAnchorElement>) {
-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const width = Math.min(520, window.screen.availWidth);
-  const height = Math.min(760, window.screen.availHeight);
-  const left = Math.round(window.screenX + (window.outerWidth - width) / 2);
-  const top = Math.round(window.screenY + (window.outerHeight - height) / 2);
-  const popup = window.open(checkoutUrl, "checkout", `popup=yes,width=${width},height=${height},left=${left},top=${top},scrollbars=yes,resizable=yes`);
-  if (!popup) return;
-  event.preventDefault();
-  popup.opener = null;
-  popup.focus();
-}
-const checkoutLinkProps = { href: checkoutUrl, target: "_blank", rel: "noopener", onClick: openCheckout };
+// Every purchase and trial link sends the visitor to the checkout as a separate page.
+const checkoutLinkProps = { href: checkoutUrl, target: "_blank", rel: "noopener" };
 
 export type LandingTheme = "dark" | "light";
 
