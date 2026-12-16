@@ -34,7 +34,6 @@ const questions = [
   { title: "Где выбрать срок и узнать стоимость?", text: "Нажмите «Купить подписку». На отдельном сайте оформления вы сможете посмотреть актуальную стоимость, выбрать период и ознакомиться с условиями оплаты и продления." },
 ];
 
-const barHeights = [38, 62, 80, 55, 70, 92, 48, 66, 84, 58, 74, 100, 64, 52, 78, 90, 60, 72];
 
 function PurchaseLink({ children = "Купить подписку", className = "" }: { children?: ReactNode; className?: string }) {
   return <a className={`purchase-link ${className}`} href={checkoutUrl} target="_blank" rel="noopener noreferrer">{children}<ArrowUpRight size={19} aria-hidden="true" /></a>;
@@ -65,11 +64,7 @@ export function Landing({ theme = "dark" }: { theme?: LandingTheme }) {
           <div className="hero-buttons"><PurchaseLink /><a className="ghost-link" href="#advantages">Преимущества <ArrowDown size={17} aria-hidden="true" /></a></div>
           <div className="hero-note"><Timer size={15} aria-hidden="true" /><span>iOS, Android, Windows, macOS и Linux. Подключение за пару минут.</span></div>
         </div>
-        <div className="hero-art"><img src={bees.url} alt="" width="1600" height="800" fetchPriority="high" />
-          <div className="connection-card" aria-hidden="true"><div className="cc-top"><span><span className="status-dot" />Соединение активно</span><span>Sota</span></div>
-            <div className="cc-bars">{barHeights.map((height, index) => <i key={index} style={{ height: `${height}%`, animationDelay: `${index * 90}ms` }} />)}</div>
-          </div>
-        </div>
+        <div className="hero-art"><img src={bees.url} alt="" width="1600" height="800" fetchPriority="high" /></div>
         <div className="wrap"><div className="hero-stats"><div><strong>48 часов</strong><span>Пробный доступ</span></div><div><strong>Вся РФ</strong><span>Все регионы</span></div><div><strong>Любая сеть</strong><span>Операторы и провайдеры</span></div><div><strong>5 платформ</strong><span>Телефон и компьютер</span></div></div></div>
       </section>
       <section id="advantages" className="section wrap" aria-labelledby="advantages-title"><div className="section-heading"><div><div className="kicker">Скорость и стабильность</div><h2 id="advantages-title">Интернет, который<br /><span>просто работает.</span></h2></div><p>Скорость, стабильность и доступ там, где это действительно нужно.</p></div>
