@@ -4,6 +4,6 @@ import { landingHead } from "../lib/seo";
 
 // A/B variants share one Landing component: "/" is the dark theme, "/light" the light one.
 export const Route = createFileRoute("/")({
-  head: () => landingHead("#151616"),
+  head: () => landingHead("#1c1c1c"),
   component: () => <Landing theme="dark" />,
 });

@@ -1,9 +1,9 @@
 // One source of search/share metadata for both A/B variants, so their snippets never drift apart.
-export const SITE_NAME = "INCY";
-export const SEO_TITLE = "INCY — купить подписку: быстрый интернет, пробный доступ 48 часов";
+export const SITE_NAME = "Sota Connect";
+export const SEO_TITLE = "Sota Connect — купить подписку: быстрый интернет, пробный доступ 48 часов";
 export const SEO_DESCRIPTION =
-  "Подписка для INCY: высокая скорость, низкий пинг, выбор локаций и YouTube без рекламы. Работает во всех регионах РФ, на любом операторе и домашнем интернете. Пробный доступ на 48 часов.";
-export const SHARE_TITLE = "INCY — быстрый интернет в любой сети";
+  "Подписка Sota Connect: высокая скорость, низкий пинг, выбор локаций и YouTube без рекламы. Работает во всех регионах РФ, на любом операторе и домашнем интернете. Пробный доступ на 48 часов.";
+export const SHARE_TITLE = "Sota Connect — надёжное соединение в любой сети";
 export const SHARE_DESCRIPTION =
   "Высокая скорость, низкий пинг и выбор локаций по всей России. Попробуйте 48 часов.";
 
@@ -16,9 +16,9 @@ const structuredData = {
     { "@type": "WebSite", name: SITE_NAME, inLanguage: "ru-RU", url: CANONICAL_PATH },
     {
       "@type": "Service",
-      name: "Подписка для INCY",
+      name: "Подписка Sota Connect",
       description: SEO_DESCRIPTION,
-      serviceType: "Подписка для подключения через приложение INCY",
+      serviceType: "Подписка на сервис интернет-соединения Sota Connect",
       areaServed: { "@type": "Country", name: "Россия" },
       availableChannel: { "@type": "ServiceChannel", availableLanguage: "ru" },
     },
