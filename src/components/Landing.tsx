@@ -67,7 +67,6 @@ export function Landing({ theme = "dark" }: { theme?: LandingTheme }) {
         </div>
         <div className="hero-art"><img src={bees.url} alt="" width="1600" height="800" fetchPriority="high" />
           <div className="connection-card" aria-hidden="true"><div className="cc-top"><span><span className="status-dot" />Соединение активно</span><span>Sota</span></div>
-            <div className="cc-row"><div><small>Локация</small><strong>Самая быстрая</strong></div><span className="mono">низкий пинг</span></div>
             <div className="cc-bars">{barHeights.map((height, index) => <i key={index} style={{ height: `${height}%`, animationDelay: `${index * 90}ms` }} />)}</div>
           </div>
         </div>
